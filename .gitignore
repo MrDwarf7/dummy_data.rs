@@ -44,3 +44,5 @@ env*
 .extras/
 .extras/
 dummy_data.csv
+.old/
+generated_samples/

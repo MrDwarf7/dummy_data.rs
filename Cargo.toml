@@ -3,11 +3,11 @@ cargo-features = [ "codegen-backend", "trim-paths" ]
 # cargo-features = ["profile-rustflags", "trim-paths"] # required for both trimming paths and setting rustflags
 # The aboe also needs the profile.dev to be uncommented to use the cranelift backend
 [package]
-name = "dummy_data"
+name        = "dummy_data"
 version     = "0.1.0"
 authors     = [ "MrDwarf7", "Blake B. <github.com/MrDwarf7>" ]
 edition     = "2024"
-description = "It does cool stuff!"
+description = "It generates dummy data files, currently supports CSV format, and allows you to specify the number of rows, as well as the types of data to be generated for each column."
 # license = "MIT"
 license-file = "LICENSE"
 readme       = "README.md"
@@ -18,8 +18,9 @@ readme       = "README.md"
 ######################################################################################################################################################
 
 [features]
-default = [ "macros" ]
-macros  = [  ]
+default      = [ "macros" ]
+macros       = [  ]
+review-tools = [  ]
 # debug   = [  ]
 
 
@@ -46,18 +47,26 @@ macros  = [  ]
 # dotenvy = "*"
 # futures = "*"
 #
-# clap = { version = "*", features = [ "derive" ] } # Optionall: "env"
-# anstyle = "*"
+clap    = { version = "4.6.0", features = [ "derive" ] } # Optionall: "env"
+anstyle = "1.0.14"
 
 # Base dependencies/Commons
 # reqwest = { version = "*", features = ["cookies", "json", "multipart", "stream"] }
 # uuid = { version = "*", features = ["v4"] }
 # serde = { version = "*", features = ["derive"] }
 # serde_json = "*"
-thiserror = "*"
-rand = "*"
-csv = "*"
+thiserror = "2.0.18"
+rand      = "0.10.0"
+csv       = "1.4.0"
 # tokio = { version = "*", features = ["full", "tracing"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name              = "review_generated_output"
+path              = "src/bin/review_generated_output.rs"
+required-features = [ "review-tools" ]
 
 # Logging and tracing
 # tracing = "*"
